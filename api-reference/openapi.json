@@ -1,0 +1,39 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Endl API",
+    "description": "API documentation for the Endl platform.",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://prod-api-v2-service.endl.xyz",
+      "description": "Production"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Health Check",
+        "description": "Returns the health status of the API service.",
+        "tags": [
+          "Health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Service is healthy",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Health Ok!"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
