@@ -50,6 +50,12 @@
       "pages": [
         "api-reference/endpoint/health"
       ]
+    },
+    {
+      "group": "Wallet Management",
+      "pages": [
+        "api-reference/endpoint/list-dfns-wallets"
+      ]
     }
   ],
   "footerSocials": {},

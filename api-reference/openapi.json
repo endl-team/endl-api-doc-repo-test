@@ -34,6 +34,116 @@
           }
         }
       }
+    },
+    "/api/v2/dfns/wallets/{userId}": {
+      "get": {
+        "operationId": "listDfnsWallets",
+        "summary": "List Wallets (DFNS)",
+        "description": "List all DFNS wallets for a partner user. Returns wallets across supported blockchain networks including AvalancheC, Ethereum, Base, ArbitrumOne, Polygon, Optimism, Tron, XrpLedger, and more. Supports USDC and native chain tokens.",
+        "tags": [
+          "Wallet Management"
+        ],
+        "security": [
+          {
+            "apiKey": [],
+            "apiSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the partner user",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "in": "header",
+            "required": false,
+            "description": "Unique request identifier for idempotency (recommended)",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of DFNS wallets for the user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "wallets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Wallet identifier"
+                          },
+                          "network": {
+                            "type": "string",
+                            "description": "Blockchain network",
+                            "enum": [
+                              "AvalancheC",
+                              "Ethereum",
+                              "Base",
+                              "ArbitrumOne",
+                              "Polygon",
+                              "Optimism",
+                              "Tron",
+                              "XrpLedger"
+                            ]
+                          },
+                          "address": {
+                            "type": "string",
+                            "description": "Wallet address on the network"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Wallet status"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — invalid or missing API key/secret"
+          },
+          "403": {
+            "description": "Forbidden — insufficient permissions"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "Partner API Key"
+      },
+      "apiSecret": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-SECRET",
+        "description": "Partner API Secret"
+      }
     }
   }
 }
