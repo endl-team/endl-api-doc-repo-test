@@ -54,7 +54,8 @@
     {
       "group": "Wallet Management",
       "pages": [
-        "api-reference/endpoint/list-dfns-wallets"
+        "api-reference/endpoint/list-dfns-wallets",
+        "api-reference/endpoint/get-dfns-wallet"
       ]
     }
   ],
