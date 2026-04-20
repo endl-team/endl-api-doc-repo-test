@@ -1,0 +1,29 @@
+---
+title: "Delete Wallet (DFNS)"
+openapi: "DELETE /api/v2/dfns/wallets/{userId}/{walletId}"
+---
+
+<Note>
+  This endpoint requires Partner API authentication using `X-API-KEY` and `X-API-SECRET` headers.
+</Note>
+
+<Warning>
+  The local wallet record is marked as deleted. On-chain assets held by the wallet are not moved or destroyed.
+</Warning>
+
+## Supported Networks
+
+| Network | Token Support |
+|---|---|
+| AvalancheC | USDC, Native |
+| Ethereum | USDC, Native |
+| Base | USDC, Native |
+| ArbitrumOne | USDC, Native |
+| Polygon | USDC, Native |
+| Optimism | USDC, Native |
+| Tron | USDC, Native |
+| XrpLedger | USDC, Native |
+
+<Info>
+  It is recommended to include a `requestId` header for idempotency.
+</Info>

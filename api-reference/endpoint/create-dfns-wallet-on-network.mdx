@@ -1,0 +1,29 @@
+---
+title: "Create on Network (DFNS)"
+openapi: "POST /api/v2/dfns/wallets/{userId}/{walletId}/create-on-network"
+---
+
+<Note>
+  This endpoint requires Partner API authentication using `X-API-KEY` and `X-API-SECRET` headers.
+</Note>
+
+<Info>
+  Reuses the source wallet's signing key (Keys:Reuse) to derive an address on the target network. The `{walletId}` in the path identifies the source wallet whose key will be reused.
+</Info>
+
+## Supported Networks
+
+| Network | Token Support |
+|---|---|
+| AvalancheC | USDC, Native |
+| Ethereum | USDC, Native |
+| Base | USDC, Native |
+| ArbitrumOne | USDC, Native |
+| Polygon | USDC, Native |
+| Optimism | USDC, Native |
+| Tron | USDC, Native |
+| XrpLedger | USDC, Native |
+
+<Info>
+  It is recommended to include a `requestId` header for idempotency.
+</Info>

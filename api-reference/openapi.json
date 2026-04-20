@@ -127,6 +127,128 @@
             "description": "User not found"
           }
         }
+      },
+      "post": {
+        "operationId": "createDfnsWallet",
+        "summary": "Create Wallet (DFNS)",
+        "description": "Create a new DFNS wallet for a partner user on the specified network. Supported networks include AvalancheC, Ethereum, Base, ArbitrumOne, Polygon, Optimism, Tron, XrpLedger, and more. Supports USDC and native chain tokens.",
+        "tags": [
+          "Wallet Management"
+        ],
+        "security": [
+          {
+            "apiKey": [],
+            "apiSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the partner user",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "in": "header",
+            "required": false,
+            "description": "Unique request identifier for idempotency (recommended)",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "network"
+                ],
+                "properties": {
+                  "network": {
+                    "type": "string",
+                    "description": "Blockchain network on which to create the wallet",
+                    "enum": [
+                      "AvalancheC",
+                      "Ethereum",
+                      "Base",
+                      "ArbitrumOne",
+                      "Polygon",
+                      "Optimism",
+                      "Tron",
+                      "XrpLedger"
+                    ],
+                    "example": "Base"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Human-readable wallet name",
+                    "example": "My Wallet"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "description": "Optional tags to associate with the wallet",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "production"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Wallet created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Wallet identifier"
+                    },
+                    "network": {
+                      "type": "string",
+                      "description": "Blockchain network"
+                    },
+                    "address": {
+                      "type": "string",
+                      "description": "Wallet address on the network"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Wallet status"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body"
+          },
+          "401": {
+            "description": "Unauthorized — invalid or missing API key/secret"
+          },
+          "403": {
+            "description": "Forbidden — insufficient permissions"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
       }
     },
     "/api/v2/dfns/wallets/{userId}/{walletId}": {
@@ -220,6 +342,479 @@
           },
           "404": {
             "description": "Wallet or user not found"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateDfnsWallet",
+        "summary": "Update Wallet (DFNS)",
+        "description": "Update a DFNS wallet's name or externalId for a partner user. Applies across supported blockchain networks including AvalancheC, Ethereum, Base, ArbitrumOne, Polygon, Optimism, Tron, XrpLedger, and more. Supports USDC and native chain tokens.",
+        "tags": [
+          "Wallet Management"
+        ],
+        "security": [
+          {
+            "apiKey": [],
+            "apiSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the partner user",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "walletId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the DFNS wallet",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "in": "header",
+            "required": false,
+            "description": "Unique request identifier for idempotency (recommended)",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Updated human-readable wallet name",
+                    "example": "Updated Name"
+                  },
+                  "externalId": {
+                    "type": "string",
+                    "description": "Partner-defined external identifier for the wallet",
+                    "example": "ext-123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Wallet updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Wallet identifier"
+                    },
+                    "network": {
+                      "type": "string",
+                      "description": "Blockchain network"
+                    },
+                    "address": {
+                      "type": "string",
+                      "description": "Wallet address on the network"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Human-readable wallet name"
+                    },
+                    "externalId": {
+                      "type": "string",
+                      "description": "Partner-defined external identifier"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Wallet status"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body"
+          },
+          "401": {
+            "description": "Unauthorized — invalid or missing API key/secret"
+          },
+          "403": {
+            "description": "Forbidden — insufficient permissions"
+          },
+          "404": {
+            "description": "Wallet or user not found"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteDfnsWallet",
+        "summary": "Delete Wallet (DFNS)",
+        "description": "Delete a DFNS wallet for a partner user. The local wallet record is marked as deleted. Applies across supported blockchain networks including AvalancheC, Ethereum, Base, ArbitrumOne, Polygon, Optimism, Tron, XrpLedger, and more. Supports USDC and native chain tokens.",
+        "tags": [
+          "Wallet Management"
+        ],
+        "security": [
+          {
+            "apiKey": [],
+            "apiSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the partner user",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "walletId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the DFNS wallet",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "in": "header",
+            "required": false,
+            "description": "Unique request identifier for idempotency (recommended)",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wallet deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Wallet identifier"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Updated wallet status (e.g. deleted)"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — invalid or missing API key/secret"
+          },
+          "403": {
+            "description": "Forbidden — insufficient permissions"
+          },
+          "404": {
+            "description": "Wallet or user not found"
+          }
+        }
+      }
+    },
+    "/api/v2/dfns/wallets/{userId}/{walletId}/send-batch": {
+      "post": {
+        "operationId": "sendDfnsBatch",
+        "summary": "Send Batch (DFNS)",
+        "description": "Batch send native or ERC20 assets from a DFNS wallet to multiple destination addresses in a single request. Supports USDC and native chain tokens across networks including AvalancheC, Ethereum, Base, ArbitrumOne, Polygon, Optimism, Tron, XrpLedger, and more. Amounts are human-readable (Native uses 18 decimals; USDC uses 6). Transactions may remain pending — consider webhooks for status updates.",
+        "tags": [
+          "Wallet Management"
+        ],
+        "security": [
+          {
+            "apiKey": [],
+            "apiSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the partner user",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "walletId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the DFNS wallet",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "in": "header",
+            "required": true,
+            "description": "Unique request identifier for idempotency (required for batch sends)",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "ops",
+                  "feeSponsorId"
+                ],
+                "properties": {
+                  "ops": {
+                    "type": "array",
+                    "description": "Ordered list of batch operations to execute",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "toAddress",
+                        "amount"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "description": "Operation type",
+                          "enum": [
+                            "Native",
+                            "Erc20"
+                          ]
+                        },
+                        "toAddress": {
+                          "type": "string",
+                          "description": "Destination address",
+                          "example": "0x0d147817105248086c6d7bfe4a2ca07be1decc26"
+                        },
+                        "amount": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ],
+                          "description": "Human-readable amount (Native: 18 decimals; USDC: 6)",
+                          "example": 1
+                        },
+                        "contractAddress": {
+                          "type": "string",
+                          "description": "ERC20 token contract address (required when type is Erc20)",
+                          "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                        }
+                      }
+                    }
+                  },
+                  "feeSponsorId": {
+                    "type": "string",
+                    "description": "Fee sponsor identifier used to pay gas for the batch",
+                    "example": "fs-01jgo-kj5b2-ekkr58u35st4gg1b"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch accepted for processing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Batch transaction identifier"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Batch status (may be pending initially)"
+                    },
+                    "txHash": {
+                      "type": "string",
+                      "description": "On-chain transaction hash when available"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body"
+          },
+          "401": {
+            "description": "Unauthorized — invalid or missing API key/secret"
+          },
+          "403": {
+            "description": "Forbidden — insufficient permissions"
+          },
+          "404": {
+            "description": "Wallet, user, or fee sponsor not found"
+          }
+        }
+      }
+    },
+    "/api/v2/dfns/wallets/{userId}/{walletId}/create-on-network": {
+      "post": {
+        "operationId": "createDfnsWalletOnNetwork",
+        "summary": "Create on Network (DFNS)",
+        "description": "Create a new DFNS wallet on an additional network for an existing partner user wallet. Reuses the source wallet's signing key (Keys:Reuse) to derive an address on the target network. Supported networks include AvalancheC, Ethereum, Base, ArbitrumOne, Polygon, Optimism, Tron, XrpLedger, and more. Supports USDC and native chain tokens.",
+        "tags": [
+          "Wallet Management"
+        ],
+        "security": [
+          {
+            "apiKey": [],
+            "apiSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the partner user",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "walletId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the source DFNS wallet whose signing key will be reused",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "in": "header",
+            "required": false,
+            "description": "Unique request identifier for idempotency (recommended)",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "network"
+                ],
+                "properties": {
+                  "network": {
+                    "type": "string",
+                    "description": "Target blockchain network for the new wallet",
+                    "enum": [
+                      "AvalancheC",
+                      "Ethereum",
+                      "Base",
+                      "ArbitrumOne",
+                      "Polygon",
+                      "Optimism",
+                      "Tron",
+                      "XrpLedger"
+                    ],
+                    "example": "Polygon"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Human-readable name for the new wallet",
+                    "example": "Same key on Polygon"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Wallet created on target network",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "New wallet identifier"
+                    },
+                    "network": {
+                      "type": "string",
+                      "description": "Blockchain network of the new wallet"
+                    },
+                    "address": {
+                      "type": "string",
+                      "description": "Wallet address on the target network"
+                    },
+                    "signingKey": {
+                      "type": "object",
+                      "description": "Signing key reused from the source wallet",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Signing key identifier"
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Wallet status"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body"
+          },
+          "401": {
+            "description": "Unauthorized — invalid or missing API key/secret"
+          },
+          "403": {
+            "description": "Forbidden — insufficient permissions"
+          },
+          "404": {
+            "description": "Source wallet or user not found"
           }
         }
       }

@@ -55,7 +55,12 @@
       "group": "Wallet Management",
       "pages": [
         "api-reference/endpoint/list-dfns-wallets",
-        "api-reference/endpoint/get-dfns-wallet"
+        "api-reference/endpoint/get-dfns-wallet",
+        "api-reference/endpoint/create-dfns-wallet",
+        "api-reference/endpoint/create-dfns-wallet-on-network",
+        "api-reference/endpoint/update-dfns-wallet",
+        "api-reference/endpoint/delete-dfns-wallet",
+        "api-reference/endpoint/send-dfns-batch"
       ]
     }
   ],

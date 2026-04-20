@@ -1,0 +1,25 @@
+---
+title: "Create Wallet (DFNS)"
+openapi: "POST /api/v2/dfns/wallets/{userId}"
+---
+
+<Note>
+  This endpoint requires Partner API authentication using `X-API-KEY` and `X-API-SECRET` headers.
+</Note>
+
+## Supported Networks
+
+| Network | Token Support |
+|---|---|
+| AvalancheC | USDC, Native |
+| Ethereum | USDC, Native |
+| Base | USDC, Native |
+| ArbitrumOne | USDC, Native |
+| Polygon | USDC, Native |
+| Optimism | USDC, Native |
+| Tron | USDC, Native |
+| XrpLedger | USDC, Native |
+
+<Info>
+  It is recommended to include a `requestId` header for idempotency.
+</Info>

@@ -1,0 +1,36 @@
+---
+title: "Send Batch (DFNS)"
+openapi: "POST /api/v2/dfns/wallets/{userId}/{walletId}/send-batch"
+---
+
+<Note>
+  This endpoint requires Partner API authentication using `X-API-KEY` and `X-API-SECRET` headers.
+</Note>
+
+<Warning>
+  Batch transactions may remain pending for some time before final settlement. Configure webhooks to receive reliable status updates.
+</Warning>
+
+## Operation Types
+
+| Type | Required Fields | Notes |
+|---|---|---|
+| `Native` | `toAddress`, `amount` | Native chain token; 18 decimals (human-readable) |
+| `Erc20` | `contractAddress`, `toAddress`, `amount` | USDC/ERC20; amount is human-readable |
+
+## Supported Networks
+
+| Network | Token Support |
+|---|---|
+| AvalancheC | USDC, Native |
+| Ethereum | USDC, Native |
+| Base | USDC, Native |
+| ArbitrumOne | USDC, Native |
+| Polygon | USDC, Native |
+| Optimism | USDC, Native |
+| Tron | USDC, Native |
+| XrpLedger | USDC, Native |
+
+<Info>
+  `requestId` is **required** for this endpoint to ensure idempotency on batch sends. `feeSponsorId` is also required — gas for the batch is paid by the sponsor.
+</Info>

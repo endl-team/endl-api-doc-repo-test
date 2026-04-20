@@ -1,0 +1,32 @@
+---
+title: "Update Wallet (DFNS)"
+openapi: "PATCH /api/v2/dfns/wallets/{userId}/{walletId}"
+---
+
+<Note>
+  This endpoint requires Partner API authentication using `X-API-KEY` and `X-API-SECRET` headers.
+</Note>
+
+## Updatable Fields
+
+| Field | Description |
+|---|---|
+| `name` | Human-readable wallet name |
+| `externalId` | Partner-defined external identifier |
+
+## Supported Networks
+
+| Network | Token Support |
+|---|---|
+| AvalancheC | USDC, Native |
+| Ethereum | USDC, Native |
+| Base | USDC, Native |
+| ArbitrumOne | USDC, Native |
+| Polygon | USDC, Native |
+| Optimism | USDC, Native |
+| Tron | USDC, Native |
+| XrpLedger | USDC, Native |
+
+<Info>
+  It is recommended to include a `requestId` header for idempotency.
+</Info>
